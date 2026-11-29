@@ -183,6 +183,7 @@
     // 영상과 이미지 사이 간격 (마커 가로 길이 1 기준)
     // 영상 아래에 재생바 0.15
     const IMAGE_GAP = 0.15;
+    const IMAGE_SCALE = 1.3;
 
     // 영상 재생바 (마커 가로 길이 1 기준, 영상 가로 길이와 같은 길이)
     const VIDEO_BAR_HEIGHT = 0.025;      // 바 두께
@@ -443,8 +444,8 @@
       const ratio = mediaHeight / mediaWidth;
 
       const geometry = new THREE.PlaneGeometry(
-        1,
-        ratio
+        IMAGE_SCALE,
+        ratio * IMAGE_SCALE
       );
 
       const material = new THREE.MeshBasicMaterial({
@@ -726,8 +727,8 @@
         // 밑면 기준 위치
         model.position.set(
           -center.x,
-          -box.min.y,
-          -center.z
+          -center.y,
+          -box.min.z
         );
 
         // 크기 및 회전 조작 그룹
@@ -739,7 +740,7 @@
         // 기존 방향 및 위치 유지
         const orientationGroup = new THREE.Group();
 
-        orientationGroup.rotation.x = Math.PI / 2;
+        orientationGroup.rotation.x = 0;
         orientationGroup.position.z = MODEL_HEIGHT_OFFSET;
 
         orientationGroup.add(modelRoot);
