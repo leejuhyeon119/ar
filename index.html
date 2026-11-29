@@ -173,7 +173,7 @@
     scene.add(directionalLight);
 
     // 콘텐츠 설정
-    const TARGET_MODEL_SIZE = 1.00;
+    const TARGET_MODEL_SIZE = 0.3;
     const MODEL_HEIGHT_OFFSET = 0.03;
     // 콘텐츠 urls
     const VIDEO_FILE = "./background.mp4";
@@ -742,6 +742,7 @@
 
         orientationGroup.rotation.x = 0;
         orientationGroup.position.z = MODEL_HEIGHT_OFFSET;
+        orientationGroup.position.y = 0.05;
 
         orientationGroup.add(modelRoot);
 
